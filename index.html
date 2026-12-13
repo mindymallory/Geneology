@@ -127,7 +127,7 @@ a{color:#2c5b8f}
 
 <section id="census">
   <div class="prose">
-  <p>The 1950 U.S. census is free to view at the National Archives. Open <a href="https://1950census.archives.gov/" target="_blank" rel="noopener">1950census.archives.gov</a>, pick Kansas, Franklin County, and the enumeration district (ED) below, then go to the image number. The 1900, 1910 and 1915 entries come from transcriptions quoted on Find a Grave; the original pages are on FamilySearch.</p>
+  <p>Each household links to its page image. The 1940 and 1950 pages are free National Archives images, read line by line for this site. The 1900, 1910 and 1915 entries come from transcriptions quoted on Find a Grave. Earlier censuses (1850-1930) and the Kansas state censuses are indexed on FamilySearch, which wouldn't run searches for us, so they are not here yet. Children who may still be living are shown by name only.</p>
   <p class="note">Living family members appear by name only, without ages.</p>
   </div>
   <div id="censuslist"></div>
@@ -145,10 +145,10 @@ a{color:#2c5b8f}
     <li><b>1950:</b> A Ruth Barton, 55, divorced, born in Arkansas, lived in Ottawa.</li>
   </ul>
   <p>The Gishes' own daughter, Lottie Pearl Gish, married Floyd Ray Barton, who was born in Knox County, Illinois in 1897, three years after Vern and in the same county. Floyd was very likely Vern's brother, so two Barton brothers probably married the two Gish "sisters." That link is an inference.</p>
-  <p><b>What this means:</b> Ruth was a homeless child taken in by the Gish family by age 6 and raised as their daughter. Orphan trains did stop in Kansas, so the family story may well be right, but no record found yet says so. Her birthplace is also unsettled: the census says Kansas, while the shared tree and the 1950 census say Arkansas. The shared tree names her parents as Eugene Wilcox and Sara Emma Beckman, with no sources shown.</p>
+  <p><b>What this means:</b> Ruth was a homeless child taken in by the Gish family by age 6 and raised as their daughter. Orphan trains did stop in Kansas, so the family story may well be right, but no record found yet says so. Her birthplace is also unsettled: the census says Kansas, while the shared tree and the 1940 and 1950 censuses say Arkansas. The shared tree names her parents as Eugene Wilcox and Sara Emma Beckman, with no sources shown.</p>
   <p><b>Where to look next:</b> the National Orphan Train Complex in Concordia, Kansas keeps rider files; the Children's Aid Society and New York Foundling Hospital placement records; and Ruth's Social Security application, which would name the parents she gave.</p>
   <div class="photo" data-photo="ruth">Photo of Ruth goes here. See "Photos &amp; about" for how to add one.</div>
-  <p class="note">Source: census transcriptions quoted on <a href="https://www.findagrave.com/memorial/45843285" target="_blank" rel="noopener">Find a Grave memorial 45843285</a> (Lottie Pearl Gish Barton); 1950 U.S. census, Franklin County, ED 30-18, image 35.</p>
+  <p class="note">Source: census transcriptions quoted on <a href="https://www.findagrave.com/memorial/45843285" target="_blank" rel="noopener">Find a Grave memorial 45843285</a> (Lottie Pearl Gish Barton); 1940 U.S. census, Franklin County, ED 30-33; 1950 U.S. census, Franklin County, ED 30-18, image 35.</p>
   </div>
 </section>
 
@@ -185,7 +185,7 @@ a{color:#2c5b8f}
   <ul>
     <li>Obituaries of Bernice Ruth Mallory (2008) and Darlene Dorothy Seaton (2010), Dengel &amp; Son Mortuary.</li>
     <li>Obituary of Kenneth John Hermreck (2004), GenLookups Kansas obituary archive.</li>
-    <li>1950 U.S. census, Franklin County, Kansas (National Archives).</li>
+    <li>1940 and 1950 U.S. censuses, Franklin and Anderson Counties, Kansas (National Archives page images).</li>
     <li>Find a Grave memorials <a href="https://www.findagrave.com/memorial/45843285" target="_blank" rel="noopener">45843285</a> and <a href="https://www.findagrave.com/memorial/47800095" target="_blank" rel="noopener">47800095</a>.</li>
     <li>FamilySearch Family Tree (shared, user-contributed).</li>
     <li>Ottawa (Kansas) obituary index, 1965-1999.</li>
@@ -361,7 +361,11 @@ const EXTRA = [
   {y: 1941, t: "Leslie \"Buzz\" Mallory marries Bernice Barton", id: "leslie"},
   {y: 1947, t: "Raymond Seaton marries Darlene Hermreck in Garnett", id: "raymond"},
   {y: 1950, t: "1950 census: John, Leslie, Bernice and young Carol share a farm household near Williamsburg", id: "johnl"},
-  {y: 1950, t: "1950 census: Roy and Ethel Seaton on Sycamore Street, Ottawa", id: "roy"}
+  {y: 1950, t: "1950 census: Roy and Ethel Seaton on Sycamore Street, Ottawa", id: "roy"},
+  {y: 1940, t: "1940 census: widowed John Mallory farms in Williamsburg Township with Ola and Leslie", id: "johnl"},
+  {y: 1940, t: "1940 census: Vernon and Ruth Barton farm nearby with Bernice, Bernol and Dwayne", id: "vern"},
+  {y: 1950, t: "1950 census: Pete and Celia Hermreck farm in Anderson County", id: "pete"},
+  {y: 1950, t: "1950 census: Raymond and Darlene Seaton in Ottawa with Linda and Willis", id: "raymond"}
 ];
 const evs = EXTRA.slice();
 P.forEach(p => {
@@ -397,24 +401,39 @@ function makeMap(){
 
 // Census
 const CENSUS = [
-  {title: "1950 · Mallory household near Williamsburg", where: "Franklin County, Kansas · ED 30-38, image 3, dwelling 24",
-   rows: [["John L. Mallory","Head","64","johnl"],["Leslie Mallory","Son","30","leslie"],["Bernice Mallory","Daughter-in-law","33","bernice"],["Carol Mallory","Grandson","(living)","carol"]],
-   note: "Bernice's brother Bernal (Bernol V.) Barton is listed in the same district, image 7."},
-  {title: "1950 · Roy and Ethel Seaton, Sycamore Street, Ottawa", where: "Franklin County, Kansas · ED 30-14, image 17",
-   rows: [["Roy R. Seaton","Head","49","roy"],["Ethel May Seaton","Wife","48","ethel"]]},
-  {title: "1950 · Raymond Seaton", where: "Franklin County, Kansas · ED 30-16, image 7",
-   rows: [["Raymond Seaton","Head","21","raymond"]],
-   note: "The rest of this household hasn't been read from the image yet."},
-  {title: "1950 · Ruth Barton, Ottawa", where: "Franklin County, Kansas · ED 30-18, image 35",
-   rows: [["Ruth Barton","","55, divorced, born Arkansas","ruth"]], note: "Very likely Bernice's mother; not yet tied by a second record."},
-  {title: "1900 · Abraham D. Gish household, Appanoose Township", where: "Franklin County, Kansas (transcription quoted on Find a Grave 45843285)",
+  {title: "1950 · Mallory household near Williamsburg", where: "Franklin County, Kansas · ED 30-38, image 3, dwelling 24", src: "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kansas/43290879-Kansas-208019/43290879-Kansas-208019-0003.jpg",
+   rows: [["John L. Mallory","Head","64","johnl"],["Leslie Mallory","Son","30","leslie"],["Bernice Mallory","Daughter-in-law","33","bernice"],["Carol Mallory","Grandson","(living)","carol"]]},
+  {title: "1950 · Bernol V. Barton household (Bernice's brother)", where: "Franklin County, Kansas · ED 30-38, image 7, lines 16-21", src: "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kansas/43290879-Kansas-208019/43290879-Kansas-208019-0007.jpg",
+   rows: [["Bernol V. Barton","Head","29, married, born Kansas; hoist operator, building construction",""],["Lucille B. Barton","Wife","born Oklahoma",""],["Gary L. Barton","Son","",""],["Larry B. Barton","Son","",""],["Donald E. Barton","Son","",""],["Patsy L. Barton","Daughter","",""]],
+   note: "The children and Lucille may be living, so only names are shown."},
+  {title: "1950 · Roy and Ethel Seaton, North Sycamore, Ottawa", where: "Franklin County, Kansas · ED 30-14, image 17, lines 4-7", src: "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kansas/43290879-Kansas-207995/43290879-Kansas-207995-0017.jpg",
+   rows: [["Roy R. Seaton","Head","49, born Missouri; laborer, city street department","roy"],["Ethel May Seaton","Wife","48, born Kansas; keeping house","ethel"],["Wilma M. Seaton","Daughter","28, never married, born Kansas; sews in a garment factory",""],["Phillip F. Seaton","Son","born Kansas",""]],
+   note: "Roy's Missouri birth is new from this page. Phillip may be living, so no age is shown."},
+  {title: "1950 · Raymond and Darlene Seaton, Ottawa", where: "Franklin County, Kansas · ED 30-16, image 7, lines 18-21", src: "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kansas/43290879-Kansas-207997/43290879-Kansas-207997-0007.jpg",
+   rows: [["Raymond Seaton","Head","21, married, born Kansas; unloads fruit at a wholesale grocery","raymond"],["Darlene Seaton","Wife","20, married, born Kansas; keeping house","darlene"],["Linda Lee Seaton","Daughter","(living)","linda"],["Willis E. Seaton","Son","",""]]},
+  {title: "1950 · Peter and Celia Hermreck farm, Anderson County", where: "Anderson County, Kansas · ED 2-6, image 11, lines 17-20, dwelling 92", src: "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kansas/43290879-Kansas-097051/43290879-Kansas-097051-0011.jpg",
+   rows: [["Peter J. Hermreck","Head","55, married, born Kansas; farmer; 8th grade; both parents born in the U.S.","pete"],["Celia E. Hermreck","Wife","52, married, born Iowa; cook at a cafe","cecilia"],["Doris Hermreck","Daughter","",""],["Edna M. Hermreck","Daughter","",""]],
+   note: "Peter was on a sample line, so the page also gives his parents' birthplace: both U.S. That means the Hermreck immigrants were his grandparents or earlier. Doris and Edna may be living, so no ages are shown."},
+  {title: "1950 · Floyd and Lottie Barton, Centropolis", where: "Franklin County, Kansas · ED 30-2, image 3, lines 23-26", src: "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kansas/43290879-Kansas-207983/43290879-Kansas-207983-0003.jpg",
+   rows: [["Floyd W. Barton","Head","53, married, born Illinois",""],["Lottie Barton","Wife","51, married, born Kansas",""],["Melvin Barton","Son","",""],["Merlin Barton","Son","",""]],
+   note: "Floyd is probably Vern's brother, and Lottie was a Gish, the family that raised Ruth. That link is still an inference."},
+  {title: "1950 · Ruth Barton, Ottawa", where: "Franklin County, Kansas · ED 30-18, image 35, line 12", src: "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kansas/43290879-Kansas-207999/43290879-Kansas-207999-0035.jpg",
+   rows: [["Ruth Barton","Head","55, widowed (as written), born Arkansas; doorkeeper at a theater","ruth"]],
+   note: "Vern lived until 1963 and is not in Franklin County in 1950, so 'widowed' probably covers a separation. Her age and Arkansas birthplace match the 1940 census."},
+  {title: "1940 · John Mallory farm, Williamsburg Township", where: "Franklin County, Kansas · ED 30-33, sheet image 634", src: "https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ks/franklin-county/ed/30-33/m-t0627-01232-00634.jpg",
+   rows: [["John Mallory","Head","54, widowed, born Kansas; farmer, general farm; 8th grade; same house in 1935","johnl"],["Ola Mallory","Daughter","27, single, born Kansas; 4 years of high school",""],["Leslie Mallory","Son","21, single, born Kansas; farm laborer; 2 years of high school","leslie"]],
+   note: "Edith had died in 1939, so John is a widower here. Ola is a daughter not on the tree before."},
+  {title: "1940 · Vernon and Ruth Barton farm, Williamsburg Township", where: "Franklin County, Kansas · ED 30-33, sheet image 638", src: "https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ks/franklin-county/ed/30-33/m-t0627-01232-00638.jpg",
+   rows: [["Vernon Barton","Head","46, married, born Illinois; farmer; 8th grade; rented","vern"],["Ruth Barton","Wife","45, married, born Arkansas; 7th grade","ruth"],["Bernice Barton","Daughter","23, single, born Kansas; housekeeper in a private home; 4 years of high school","bernice"],["Bernol Barton","Son","19, single, born Kansas; farm laborer",""],["Dwayne Barton","Son","in school, born Kansas",""]],
+   note: "This is the record that ties Ruth Barton to Vern and Bernice. The two farms were close; Leslie and Bernice married nine months later. Dwayne may be living, so no age is shown."},
+  {title: "1900 · Abraham D. Gish household, Appanoose Township", where: "Franklin County, Kansas (transcription quoted on Find a Grave 45843285)", src: "https://www.findagrave.com/memorial/45843285",
    rows: [["Abraham D. Gish","Head","52, born Virginia",""],["Maggie Gish","Wife","26, born Ohio",""],["Ruth B. Willcocks","\"Homeless\"","6, born Kansas","ruth"]]},
-  {title: "1910 · Gish household, Fairview Township", where: "Butler County, Kansas (transcription)", rows: [["Ruth B Gish","Daughter","15","ruth"]]},
-  {title: "1915 · Kansas state census, Paxton", where: "Pratt County, Kansas (transcription)", rows: [["Ruth B Gish","Daughter","20","ruth"]]}
+  {title: "1910 · Gish household, Fairview Township", where: "Butler County, Kansas (transcription)", src: "https://www.findagrave.com/memorial/45843285", rows: [["Ruth B Gish","Daughter","15","ruth"]]},
+  {title: "1915 · Kansas state census, Paxton", where: "Pratt County, Kansas (transcription)", src: "https://www.findagrave.com/memorial/45843285", rows: [["Ruth B Gish","Daughter","20","ruth"]]}
 ];
 document.getElementById("censuslist").innerHTML = CENSUS.map(c => `<div class="census"><h3>${esc(c.title)}</h3><p>${esc(c.where)}</p>
   <table><thead><tr><th>Name</th><th>Relation</th><th>Age / notes</th></tr></thead><tbody>${c.rows.map(r => `<tr><td>${r[3] ? `<a data-id="${r[3]}" href="javascript:void 0">${esc(r[0])}</a>` : esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table>
-  ${c.note ? `<p>${esc(c.note)}</p>` : ""}</div>`).join("");
+  ${c.note ? `<p>${esc(c.note)}</p>` : ""}${c.src ? `<p><a href="${esc(c.src)}" target="_blank" rel="noopener">Open the source page</a></p>` : ""}</div>`).join("");
 document.querySelectorAll("#censuslist a").forEach(a => a.onclick = () => openCard(a.dataset.id));
 
 // Origins & questions
