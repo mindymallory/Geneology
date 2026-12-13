@@ -314,6 +314,13 @@ P.forEach(p => {
   const g = Math.floor(Math.log2(p.ahn)), k = p.ahn - 2 ** g;
   pos[p.id] = {x: g * COLW, y: (k + 0.5) / 2 ** g * H, g};
 });
+// Generations past 5 are sparse: stack each pair of parents beside their child instead of using the full grid.
+P.forEach(p => {
+  if (typeof p.ahn !== "number" || pos[p.id].g < 6) return;
+  const c = byAhn[Math.floor(p.ahn / 2)];
+  if (c && pos[c.id]) pos[p.id].y = pos[c.id].y + (p.ahn % 2 ? 21 : -21);
+});
+const maxG = Math.max(5, ...Object.values(pos).map(q => q.g));
 ["1a","1b","1c"].forEach((a,i) => { const p = byAhn[a]; pos[p.id] = {x: 0, y: H/2 + (i - 1) * 46, g: 0}; });
 const root = document.createElementNS(NS, "g"); svg.appendChild(root);
 function el(n, a, parent){ const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (parent || root).appendChild(e); return e; }
@@ -348,7 +355,7 @@ P.forEach(p => {
   nodes[p.id] = g;
 });
 // pan & zoom
-const W0 = 6 * COLW, vb = {x: -20, y: -20, w: W0 + 40, h: H + 40};
+const W0 = (maxG + 1) * COLW, vb = {x: -20, y: -20, w: W0 + 40, h: H + 40};
 function setVB(){ svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
 function fit(){ Object.assign(vb, {x: -20, y: -20, w: W0 + 40, h: H + 40}); setVB(); }
 function zoom(f, cx, cy){
