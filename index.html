@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mallory Family Tree</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#faf8f4;--ink:#2b2a27;--muted:#6b675f;--line:#d8d2c6;--card:#fff;
+--mallory:#3d6a9e;--barton:#8a5a9e;--seaton:#2f8a6a;--hermreck:#b5652b;--all:#555;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:18px 20px 8px}
+h1{margin:0;font-size:1.6rem}
+header p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1000}
+nav button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 12px;cursor:pointer}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{padding:14px 20px 40px;max-width:1200px}
+section{display:none}section.on{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--muted);margin:6px 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;padding:1px 7px;border-radius:9px;border:1px solid;white-space:nowrap}
+.b-confirmed{color:#1f6f3f;border-color:#1f6f3f;background:#eaf6ee}
+.b-probable{color:#6b5a12;border-color:#a8901d;background:#faf5df}
+.b-tree{color:#7a4a12;border-color:#c07a2b;background:#fdf0e2}
+.b-lead{color:#8a2b2b;border-color:#c25a5a;background:#fbe9e9}
+.b-living{color:#555;border-color:#999;background:#f1f1f1}
+#treewrap{position:relative;border:1px solid var(--line);background:#fff;border-radius:8px;height:72vh;overflow:hidden;touch-action:none}
+#tree{width:100%;height:100%;cursor:grab}
+#tree.drag{cursor:grabbing}
+.zoombtns{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.zoombtns button{width:32px;height:32px;font-size:18px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.controls input,.controls select{font:inherit;font-size:.9rem;padding:4px 8px;border:1px solid var(--line);border-radius:6px}
+g.node{cursor:pointer}
+g.node rect{fill:#fff;stroke-width:1.5}
+g.node.dim{opacity:.25}
+g.node.hit rect{stroke-width:3}
+g.node text{font-family:system-ui,sans-serif;font-size:11px;fill:var(--ink)}
+g.node text.sub{fill:var(--muted);font-size:10px}
+path.link{fill:none;stroke:#c9c2b4;stroke-width:1.2}
+#card{position:fixed;right:16px;top:70px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.15);padding:16px 18px;display:none;z-index:1100}
+#card h2{margin:0 0 4px;font-size:1.2rem;padding-right:24px}
+#card .close{position:absolute;right:10px;top:8px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
+#card dl{margin:8px 0;display:grid;grid-template-columns:max-content 1fr;gap:2px 10px;font-size:.92rem}
+#card dt{color:var(--muted)}
+#card ul{padding-left:18px;margin:6px 0;font-size:.92rem}
+#card h3{font-size:.95rem;margin:12px 0 2px}
+.photo{border:2px dashed var(--line);border-radius:8px;padding:10px;text-align:center;color:var(--muted);font-size:.85rem;margin:10px 0}
+.photo img{max-width:100%;border-radius:6px}
+.rel{color:var(--muted);font-size:.9rem;margin:0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f3efe7}
+.tl{position:relative;margin-left:70px;border-left:2px solid var(--line);padding-left:16px}
+.tl .ev{position:relative;margin:0 0 8px}
+.tl .yr{position:absolute;left:-88px;width:62px;text-align:right;font-weight:bold}
+.tl .dot{position:absolute;left:-23px;top:7px;width:12px;height:12px;border-radius:50%}
+.tl a{color:inherit}
+#map{height:68vh;border:1px solid var(--line);border-radius:8px}
+.prose{max-width:760px}
+.census{margin:0 0 22px}
+.census h3{margin:0 0 4px}
+.census p{margin:4px 0;color:var(--muted);font-size:.9rem}
+a{color:#2c5b8f}
+.note{font-size:.85rem;color:var(--muted)}
+.people a{cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Mallory Family Tree</h1>
+  <p>Mindy, Mark and Mike Mallory, traced back through Carol Mallory and Linda (Seaton) Mallory to the Mallory, Barton, Seaton and Hermreck lines.</p>
+</header>
+<nav id="tabs">
+  <button data-t="tree" class="on">Tree</button>
+  <button data-t="timeline">Timeline</button>
+  <button data-t="map">Map</button>
+  <button data-t="census">Census records</button>
+  <button data-t="ruth">Ruth's story</button>
+  <button data-t="origins">Where they came from</button>
+  <button data-t="questions">Open questions</button>
+  <button data-t="about">Photos &amp; about</button>
+</nav>
+<main>
+
+<section id="tree" class="on">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Find a person…" aria-label="Find a person">
+    <select id="linef" aria-label="Show one line">
+      <option value="">All lines</option>
+      <option value="mallory">Mallory (Carol's father)</option>
+      <option value="barton">Barton (Carol's mother)</option>
+      <option value="seaton">Seaton (Linda's father)</option>
+      <option value="hermreck">Hermreck (Linda's mother)</option>
+    </select>
+    <span class="note">Drag to move, scroll or use + and − to zoom, click anyone for details.</span>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--mallory)"></i>Mallory</span>
+    <span><i class="sw" style="background:var(--barton)"></i>Barton</span>
+    <span><i class="sw" style="background:var(--seaton)"></i>Seaton</span>
+    <span><i class="sw" style="background:var(--hermreck)"></i>Hermreck</span>
+    <span class="badge b-confirmed">confirmed</span>
+    <span class="badge b-probable">probable</span>
+    <span class="badge b-tree">FamilySearch tree</span>
+    <span class="badge b-lead">lead only</span>
+    <span class="badge b-living">living</span>
+  </div>
+  <div id="treewrap">
+    <svg id="tree" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="zoombtns"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit" style="font-size:12px">fit</button></div>
+  </div>
+</section>
+
+<section id="timeline">
+  <p class="note">Births, marriages, deaths and census sightings. Click a name to open their card. Living family members are not listed.</p>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section id="map">
+  <p class="note">Where the family lived, from Illinois, Iowa, Missouri and Arkansas into Franklin and Anderson counties, Kansas. Pins marked approx. are placed at the township or county, not an exact farm.</p>
+  <div id="mapdiv" style="height:68vh;border:1px solid var(--line);border-radius:8px"></div>
+</section>
+
+<section id="census">
+  <div class="prose">
+  <p>The 1950 U.S. census is free to view at the National Archives. Open <a href="https://1950census.archives.gov/" target="_blank" rel="noopener">1950census.archives.gov</a>, pick Kansas, Franklin County, and the enumeration district (ED) below, then go to the image number. The 1900, 1910 and 1915 entries come from transcriptions quoted on Find a Grave; the original pages are on FamilySearch.</p>
+  <p class="note">Living family members appear by name only, without ages.</p>
+  </div>
+  <div id="censuslist"></div>
+</section>
+
+<section id="ruth">
+  <div class="prose">
+  <h2>Ruth Blanche Wilcox: the orphan train story</h2>
+  <p>The family story is that Bernice's mother, Ruth, came to Kansas on an orphan train. The records found so far show something close to that, but they don't name a train.</p>
+  <ul>
+    <li><b>1900:</b> "Ruth B. Willcocks," age 6, born in Kansas, is listed as <b>"Homeless"</b> in the household of Abraham D. Gish (52, born Virginia) and his wife Maggie (26, born Ohio) in Appanoose Township, Franklin County, Kansas.</li>
+    <li><b>1910:</b> "Ruth B Gish," 15, is listed as the Gishes' daughter in Fairview Township, Butler County, Kansas.</li>
+    <li><b>1915:</b> "Ruth B Gish," 20, is still with the family in the Kansas state census at Paxton, Pratt County.</li>
+    <li><b>1915:</b> She married Vern Barton that October (per the FamilySearch tree). Bernice was born the next June in Pretty Prairie.</li>
+    <li><b>1950:</b> A Ruth Barton, 55, divorced, born in Arkansas, lived in Ottawa.</li>
+  </ul>
+  <p>The Gishes' own daughter, Lottie Pearl Gish, married Floyd Ray Barton, who was born in Knox County, Illinois in 1897, three years after Vern and in the same county. Floyd was very likely Vern's brother, so two Barton brothers probably married the two Gish "sisters." That link is an inference.</p>
+  <p><b>What this means:</b> Ruth was a homeless child taken in by the Gish family by age 6 and raised as their daughter. Orphan trains did stop in Kansas, so the family story may well be right, but no record found yet says so. Her birthplace is also unsettled: the census says Kansas, while the shared tree and the 1950 census say Arkansas. The shared tree names her parents as Eugene Wilcox and Sara Emma Beckman, with no sources shown.</p>
+  <p><b>Where to look next:</b> the National Orphan Train Complex in Concordia, Kansas keeps rider files; the Children's Aid Society and New York Foundling Hospital placement records; and Ruth's Social Security application, which would name the parents she gave.</p>
+  <div class="photo" data-photo="ruth">Photo of Ruth goes here. See "Photos &amp; about" for how to add one.</div>
+  <p class="note">Source: census transcriptions quoted on <a href="https://www.findagrave.com/memorial/45843285" target="_blank" rel="noopener">Find a Grave memorial 45843285</a> (Lottie Pearl Gish Barton); 1950 U.S. census, Franklin County, ED 30-18, image 35.</p>
+  </div>
+</section>
+
+<section id="origins">
+  <div class="prose">
+  <p>The Hermreck side is the clearest: German Catholic farm families who came to Illinois and Iowa in the mid to late 1800s and then to the St. Boniface parish at Scipio, Kansas. The Mallory, Barton and Seaton sides were American-born for at least two or three generations before Kansas, with English, Scottish or Welsh surnames, so they most likely arrived in colonial times. Surnames alone can't prove an origin; the "Basis" column says what each guess rests on.</p>
+  </div>
+  <table id="origtable"><thead><tr><th>Line</th><th>Whose line</th><th>Likely origin</th><th>Immigrant ancestor</th><th>Arrival</th><th>Basis</th><th>Confidence</th></tr></thead><tbody></tbody></table>
+  <p class="note">Context: Matthew Stevenson, "St. Boniface, Scipio," Kansas State University (2011); <i>Past and Present of Shelby County, Iowa</i> (1915), pp. 1199-1200.</p>
+</section>
+
+<section id="questions">
+  <div class="prose"><p>What's still unproven, and the record that would settle it.</p><ol id="qlist"></ol></div>
+</section>
+
+<section id="about">
+  <div class="prose">
+  <h2>Adding family photos</h2>
+  <p>Every person card has a photo slot. To fill one:</p>
+  <ol>
+    <li>Put the picture in the <code>photos</code> folder of this repository (for example <code>photos/bernice.jpg</code>).</li>
+    <li>In <code>data.js</code>, find the person and add <code>photo: "photos/bernice.jpg"</code> to their entry. Add <code>photoCaption: "…"</code> if you like.</li>
+  </ol>
+  <p>For Ruth's story page, name the file <code>photos/ruth.jpg</code> and set Ruth's photo the same way.</p>
+  <h2>How sure is each fact?</h2>
+  <ul>
+    <li><span class="badge b-confirmed">confirmed</span> An obituary or census record names the relationship.</li>
+    <li><span class="badge b-probable">probable</span> Records fit well, but none states the link outright.</li>
+    <li><span class="badge b-tree">FamilySearch tree</span> From the shared FamilySearch Family Tree, which anyone can edit; sources not yet checked.</li>
+    <li><span class="badge b-lead">lead only</span> A possible match that needs proof.</li>
+  </ul>
+  <p>FamilySearch links need a free FamilySearch sign-in. Living people are shown by name and relationship only.</p>
+  <h2>Sources</h2>
+  <ul>
+    <li>Obituaries of Bernice Ruth Mallory (2008) and Darlene Dorothy Seaton (2010), Dengel &amp; Son Mortuary.</li>
+    <li>Obituary of Kenneth John Hermreck (2004), GenLookups Kansas obituary archive.</li>
+    <li>1950 U.S. census, Franklin County, Kansas (National Archives).</li>
+    <li>Find a Grave memorials <a href="https://www.findagrave.com/memorial/45843285" target="_blank" rel="noopener">45843285</a> and <a href="https://www.findagrave.com/memorial/47800095" target="_blank" rel="noopener">47800095</a>.</li>
+    <li>FamilySearch Family Tree (shared, user-contributed).</li>
+    <li>Ottawa (Kansas) obituary index, 1965-1999.</li>
+  </ul>
+  </div>
+</section>
+
+</main>
+<div id="card" role="dialog" aria-modal="false"></div>
+
+<script src="data.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+const F = window.FAMILY, P = F.people;
+const byId = {}; P.forEach(p => byId[p.id] = p);
+const byAhn = {}; P.forEach(p => byAhn[p.ahn] = p);
+const COLORS = {mallory:"#3d6a9e",barton:"#8a5a9e",seaton:"#2f8a6a",hermreck:"#b5652b",all:"#555"};
+const CONF = {confirmed:"confirmed",probable:"probable",tree:"FamilySearch tree",lead:"lead only",living:"living"};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// Relationship to Mindy, Mark and Mike
+function relation(p){
+  if (typeof p.ahn !== "number") return "One of the three siblings";
+  const n = p.ahn, g = Math.floor(Math.log2(n)), male = n % 2 === 0;
+  if (g === 1) return male ? "Father" : "Mother";
+  let side = (n >> (g - 1)) === 2 ? "father's side" : "mother's side";
+  const base = male ? "grandfather" : "grandmother";
+  const pre = g === 2 ? "" : g === 3 ? "great-" : (g - 2) + "x great-";
+  return (pre + base).replace(/^./, c => c.toUpperCase()) + ", " + side;
+}
+
+// Tabs
+let mapMade = false;
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === b.dataset.t));
+  if (b.dataset.t === "map") makeMap();
+  history.replaceState(null, "", "#" + b.dataset.t);
+});
+
+// Person card
+const card = document.getElementById("card");
+function photoBlock(p){
+  return p.photo ? `<div class="photo"><img src="${esc(p.photo)}" alt="${esc(p.name)}">${p.photoCaption ? "<br>" + esc(p.photoCaption) : ""}</div>`
+                 : `<div class="photo">No photo yet. Add one in the photos folder (see Photos &amp; about).</div>`;
+}
+function srcItem(s){ return typeof s === "string" ? esc(s) : `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.text)}</a>`; }
+function openCard(id){
+  const p = byId[id]; if (!p) return;
+  let h = `<button class="close" aria-label="Close">×</button><h2>${esc(p.name)}</h2>
+    <p class="rel">${relation(p)} &nbsp;<span class="badge b-${p.conf}">${CONF[p.conf]}</span></p>`;
+  if (p.conf === "living") {
+    h += `<p>${esc(p.note)}</p>` + photoBlock(p);
+  } else {
+    h += "<dl>" + [["Born",p.born],["Married",p.married],["Died",p.died],["Buried",p.buried]].filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("") + "</dl>";
+    h += photoBlock(p);
+    if (p.facts) h += "<h3>Notes</h3><ul>" + p.facts.map(f => `<li>${esc(f)}</li>`).join("") + "</ul>";
+    const links = [];
+    if (p.fsid) links.push(`<a href="https://www.familysearch.org/tree/person/details/${esc(p.fsid)}" target="_blank" rel="noopener">FamilySearch tree, ${esc(p.fsid)}</a> (free sign-in)`);
+    (p.sources || []).forEach(s => links.push(srcItem(s)));
+    if (links.length) h += "<h3>Sources and links</h3><ul>" + links.map(l => `<li>${l}</li>`).join("") + "</ul>";
+    const kids = [], par = [];
+    if (typeof p.ahn === "number") {
+      [2*p.ahn, 2*p.ahn+1].forEach(a => byAhn[a] && par.push(byAhn[a]));
+      const c = Math.floor(p.ahn / 2); if (c >= 2 && byAhn[c]) kids.push(byAhn[c]);
+      if (p.ahn === 2 || p.ahn === 3) kids.push(byAhn["1a"], byAhn["1b"], byAhn["1c"]);
+    }
+    const lk = q => `<a data-id="${q.id}" class="plink">${esc(q.name)}</a>`;
+    if (par.length) h += "<h3>Parents</h3><p class='people'>" + par.map(lk).join(" and ") + "</p>";
+    if (kids.length) h += "<h3>Child in this line</h3><p class='people'>" + kids.map(lk).join(", ") + "</p>";
+  }
+  if (p.conf === "living") {
+    const base = typeof p.ahn === "number" ? p.ahn : 1;
+    const par = [2*base, 2*base+1].map(a => byAhn[a]).filter(Boolean);
+    h += "<h3>Parents</h3><p class='people'>" + par.map(q => `<a data-id="${q.id}" class="plink">${esc(q.name)}</a>`).join(" and ") + "</p>";
+  }
+  card.innerHTML = h; card.style.display = "block";
+  card.querySelector(".close").onclick = () => card.style.display = "none";
+  card.querySelectorAll(".plink").forEach(a => a.onclick = () => { openCard(a.dataset.id); highlight([a.dataset.id]); });
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") card.style.display = "none"; });
+
+// Pedigree
+const svg = document.getElementById("tree"), NS = "http://www.w3.org/2000/svg";
+const COLW = 210, BW = 180, H = 1280;
+const pos = {};
+P.forEach(p => {
+  if (typeof p.ahn !== "number") return;
+  const g = Math.floor(Math.log2(p.ahn)), k = p.ahn - 2 ** g;
+  pos[p.id] = {x: g * COLW, y: (k + 0.5) / 2 ** g * H, g};
+});
+["1a","1b","1c"].forEach((a,i) => { const p = byAhn[a]; pos[p.id] = {x: 0, y: H/2 + (i - 1) * 46, g: 0}; });
+const root = document.createElementNS(NS, "g"); svg.appendChild(root);
+function el(n, a, parent){ const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (parent || root).appendChild(e); return e; }
+function boxH(p){ return pos[p.id].g >= 5 ? 32 : 40; }
+// links
+P.forEach(p => {
+  if (typeof p.ahn !== "number" && p.ahn !== "1b") return;
+  const childAhn = p.ahn === "1b" ? 1 : p.ahn;
+  [2*childAhn, 2*childAhn+1].forEach(a => {
+    const q = byAhn[a]; if (!q) return;
+    const s = pos[p.id], t = pos[q.id], x1 = s.x + BW, x2 = t.x, mx = (x1 + x2) / 2;
+    el("path", {class: "link", d: `M${x1},${s.y} C${mx},${s.y} ${mx},${t.y} ${x2},${t.y}`});
+  });
+});
+function years(p){
+  if (p.conf === "living") return "living";
+  const y = s => (s || "").match(/\d{4}/g);
+  const b = y(p.born), d = y(p.died);
+  return (b ? b[0] : "?") + "–" + (d ? d[d.length - 1] : "?");
+}
+const nodes = {};
+P.forEach(p => {
+  const s = pos[p.id], h = boxH(p);
+  const g = el("g", {class: "node", transform: `translate(${s.x},${s.y - h/2})`, tabindex: 0, role: "button", "aria-label": p.name});
+  el("rect", {width: BW, height: h, rx: 6, stroke: COLORS[p.line]}, g);
+  el("rect", {width: 5, height: h, rx: 2, fill: COLORS[p.line], stroke: "none"}, g);
+  const nm = p.name.length > 30 ? p.name.slice(0, 29) + "…" : p.name;
+  const t = el("text", {x: 12, y: 16}, g); t.textContent = nm;
+  const t2 = el("text", {x: 12, y: h - 9, class: "sub"}, g); t2.textContent = years(p) + "  ·  " + CONF[p.conf];
+  g.onclick = () => openCard(p.id);
+  g.onkeydown = e => { if (e.key === "Enter") openCard(p.id); };
+  nodes[p.id] = g;
+});
+// pan & zoom
+const W0 = 6 * COLW, vb = {x: -20, y: -20, w: W0 + 40, h: H + 40};
+function setVB(){ svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
+function fit(){ Object.assign(vb, {x: -20, y: -20, w: W0 + 40, h: H + 40}); setVB(); }
+function zoom(f, cx, cy){
+  if (cx === undefined) { cx = vb.x + vb.w/2; cy = vb.y + vb.h/2; }
+  const nw = Math.min(Math.max(vb.w * f, 200), 4000), r = nw / vb.w;
+  vb.x = cx - (cx - vb.x) * r; vb.y = cy - (cy - vb.y) * r; vb.w = nw; vb.h *= r; setVB();
+}
+function toSvg(e){ const r = svg.getBoundingClientRect(), s = Math.max(vb.w / r.width, vb.h / r.height);
+  return {x: vb.x + (e.clientX - r.left) * s, y: vb.y + (e.clientY - r.top) * s, s}; }
+svg.addEventListener("wheel", e => { e.preventDefault(); const p = toSvg(e); zoom(e.deltaY > 0 ? 1.15 : 1/1.15, p.x, p.y); }, {passive: false});
+let drag = null;
+svg.addEventListener("pointerdown", e => { if (e.target.closest("g.node")) return; drag = {x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y, s: toSvg(e).s}; svg.classList.add("drag"); svg.setPointerCapture(e.pointerId); });
+svg.addEventListener("pointermove", e => { if (!drag) return; vb.x = drag.vx - (e.clientX - drag.x) * drag.s; vb.y = drag.vy - (e.clientY - drag.y) * drag.s; setVB(); });
+svg.addEventListener("pointerup", () => { drag = null; svg.classList.remove("drag"); });
+document.getElementById("zin").onclick = () => zoom(1/1.3);
+document.getElementById("zout").onclick = () => zoom(1.3);
+document.getElementById("zfit").onclick = fit;
+fit();
+function centerOn(id){ const s = pos[id]; vb.w = Math.min(vb.w, 900); vb.h = vb.w * (H + 40) / (W0 + 40); vb.x = s.x + BW/2 - vb.w/2; vb.y = s.y - vb.h/2; setVB(); }
+function highlight(ids){
+  Object.entries(nodes).forEach(([id, g]) => { g.classList.toggle("hit", ids && ids.includes(id)); });
+}
+// search & line filter
+const q = document.getElementById("q"), lf = document.getElementById("linef");
+function applyFilter(){
+  const term = q.value.trim().toLowerCase(), line = lf.value;
+  const hits = term ? P.filter(p => p.name.toLowerCase().includes(term)).map(p => p.id) : null;
+  P.forEach(p => {
+    const inLine = !line || p.line === line || p.line === "all" || (line && p.conf === "living" && ((["mallory","barton"].includes(line) && p.ahn === 2) || (["seaton","hermreck"].includes(line) && p.ahn === 3)));
+    nodes[p.id].classList.toggle("dim", !inLine || (hits && !hits.includes(p.id)));
+  });
+  highlight(hits);
+  if (hits && hits.length === 1) centerOn(hits[0]);
+}
+q.oninput = applyFilter; lf.onchange = applyFilter;
+
+// Timeline
+const EXTRA = [
+  {y: 1892, t: "Frank Hermreck marries Elizabeth Hastert, Anderson County, Kansas", id: "frank"},
+  {y: 1900, t: "Ruth, age 6, listed as \"Homeless\" with the Gish family, Appanoose Township, Franklin County", id: "ruth"},
+  {y: 1909, t: "John Lesley Mallory marries Edith Maude Brown", id: "johnl"},
+  {y: 1910, t: "Ruth listed as Ruth B. Gish, the Gishes' daughter, Butler County", id: "ruth"},
+  {y: 1915, t: "Ruth Gish marries Vern Barton", id: "vern"},
+  {y: 1921, t: "Roy Seaton marries Ethel May Hay in Ottawa", id: "roy"},
+  {y: 1921, t: "Pete Hermreck marries Cecilia Kenkel in Shelby County, Iowa", id: "pete"},
+  {y: 1941, t: "Leslie \"Buzz\" Mallory marries Bernice Barton", id: "leslie"},
+  {y: 1947, t: "Raymond Seaton marries Darlene Hermreck in Garnett", id: "raymond"},
+  {y: 1950, t: "1950 census: John, Leslie, Bernice and young Carol share a farm household near Williamsburg", id: "johnl"},
+  {y: 1950, t: "1950 census: Roy and Ethel Seaton on Sycamore Street, Ottawa", id: "roy"}
+];
+const evs = EXTRA.slice();
+P.forEach(p => {
+  if (p.conf === "living") return;
+  const b = (p.born || "").match(/\d{4}/), d = (p.died || "").match(/\d{4}/g);
+  if (b) evs.push({y: +b[0], t: p.name + " born" + (p.born.includes(",") ? ", " + p.born.split(",").slice(1).join(",").replace(/\(.*?\)/g, "").trim().replace(/;.*$/, "") : ""), id: p.id});
+  if (d) evs.push({y: +d[d.length - 1], t: p.name + " dies", id: p.id});
+});
+evs.sort((a, b) => a.y - b.y);
+document.getElementById("tl").innerHTML = evs.map(e => {
+  const p = byId[e.id];
+  return `<div class="ev"><span class="yr">${e.y}</span><i class="dot" style="background:${COLORS[p.line]}"></i><a data-id="${e.id}" href="javascript:void 0">${esc(e.t)}</a></div>`;
+}).join("");
+document.querySelectorAll("#tl a").forEach(a => a.onclick = () => openCard(a.dataset.id));
+
+// Map
+function makeMap(){
+  if (mapMade || !window.L) return; mapMade = true;
+  const m = L.map("mapdiv").setView([39.2, -93.5], 6);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, attribution: "&copy; OpenStreetMap contributors"}).addTo(m);
+  const pts = F.places.map(pl => { L.circleMarker([pl.lat, pl.lng], {radius: 7, color: "#2b2a27", weight: 1, fillColor: "#c07a2b", fillOpacity: .85}).addTo(m).bindPopup(`<b>${esc(pl.name)}</b><br>${esc(pl.who)}`); return [pl.lat, pl.lng]; });
+  m.fitBounds(pts, {padding: [30, 30]});
+  // migration arrows (approximate)
+  const moves = [
+    [[39.80,-89.65],[38.609,-95.453],"#3d6a9e"], // Mallory: Sangamon IL -> Pomona KS
+    [[40.95,-90.37],[37.78,-98.02],"#8a5a9e"],   // Barton: Knox IL -> Reno Co KS
+    [[37.86,-93.05],[38.616,-95.268],"#2f8a6a"], // Seaton: Tunas MO -> Ottawa KS
+    [[41.346,-88.843],[38.39,-95.31],"#b5652b"], // Hermreck: Ottawa IL -> Scipio KS
+    [[41.775,-95.417],[38.281,-95.242],"#b5652b"]// Kenkel: Earling IA -> Garnett KS
+  ];
+  moves.forEach(([a, b, c]) => L.polyline([a, b], {color: c, weight: 3, opacity: .7, dashArray: "6 6"}).addTo(m));
+}
+
+// Census
+const CENSUS = [
+  {title: "1950 · Mallory household near Williamsburg", where: "Franklin County, Kansas · ED 30-38, image 3, dwelling 24",
+   rows: [["John L. Mallory","Head","64","johnl"],["Leslie Mallory","Son","30","leslie"],["Bernice Mallory","Daughter-in-law","33","bernice"],["Carol Mallory","Grandson","(living)","carol"]],
+   note: "Bernice's brother Bernal (Bernol V.) Barton is listed in the same district, image 7."},
+  {title: "1950 · Roy and Ethel Seaton, Sycamore Street, Ottawa", where: "Franklin County, Kansas · ED 30-14, image 17",
+   rows: [["Roy R. Seaton","Head","49","roy"],["Ethel May Seaton","Wife","48","ethel"]]},
+  {title: "1950 · Raymond Seaton", where: "Franklin County, Kansas · ED 30-16, image 7",
+   rows: [["Raymond Seaton","Head","21","raymond"]],
+   note: "The rest of this household hasn't been read from the image yet."},
+  {title: "1950 · Ruth Barton, Ottawa", where: "Franklin County, Kansas · ED 30-18, image 35",
+   rows: [["Ruth Barton","","55, divorced, born Arkansas","ruth"]], note: "Very likely Bernice's mother; not yet tied by a second record."},
+  {title: "1900 · Abraham D. Gish household, Appanoose Township", where: "Franklin County, Kansas (transcription quoted on Find a Grave 45843285)",
+   rows: [["Abraham D. Gish","Head","52, born Virginia",""],["Maggie Gish","Wife","26, born Ohio",""],["Ruth B. Willcocks","\"Homeless\"","6, born Kansas","ruth"]]},
+  {title: "1910 · Gish household, Fairview Township", where: "Butler County, Kansas (transcription)", rows: [["Ruth B Gish","Daughter","15","ruth"]]},
+  {title: "1915 · Kansas state census, Paxton", where: "Pratt County, Kansas (transcription)", rows: [["Ruth B Gish","Daughter","20","ruth"]]}
+];
+document.getElementById("censuslist").innerHTML = CENSUS.map(c => `<div class="census"><h3>${esc(c.title)}</h3><p>${esc(c.where)}</p>
+  <table><thead><tr><th>Name</th><th>Relation</th><th>Age / notes</th></tr></thead><tbody>${c.rows.map(r => `<tr><td>${r[3] ? `<a data-id="${r[3]}" href="javascript:void 0">${esc(r[0])}</a>` : esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table>
+  ${c.note ? `<p>${esc(c.note)}</p>` : ""}</div>`).join("");
+document.querySelectorAll("#censuslist a").forEach(a => a.onclick = () => openCard(a.dataset.id));
+
+// Origins & questions
+document.querySelector("#origtable tbody").innerHTML = F.origins.map(o => `<tr><td><b>${esc(o.line)}</b></td><td>${esc(o.side)}</td><td>${esc(o.origin)}</td><td>${esc(o.immigrant)}</td><td>${esc(o.arrival)}</td><td>${esc(o.basis)}</td><td>${esc(o.conf)}</td></tr>`).join("");
+document.getElementById("qlist").innerHTML = F.questions.map(x => `<li>${esc(x)}</li>`).join("");
+
+// Ruth photo slot
+const rp = document.querySelector('[data-photo="ruth"]');
+if (byId.ruth.photo) rp.innerHTML = `<img src="${esc(byId.ruth.photo)}" alt="Ruth Blanche Barton">`;
+
+// open tab from URL hash
+const t = location.hash.slice(1); const btn = document.querySelector(`#tabs button[data-t="${t}"]`); if (btn) btn.click();
+})();
+</script>
+</body>
+</html>
