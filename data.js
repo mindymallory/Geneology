@@ -72,7 +72,9 @@ window.FAMILY = {
 
     { id: "clarence", ahn: 16, name: "Clarence Alonzo Mallory", line: "mallory", conf: "tree", born: "1849, Sangamon County, Illinois", died: "July 1935, Pomona Township, Franklin County, Kansas", married: "Springfield, Illinois, to Mary D. Strode",
       facts: ["The tree dates both his birth and marriage 1 January, which usually means a placeholder."], fsid: "273D-XHN" },
-    { id: "marystrode", ahn: 17, name: "Mary D. Strode", line: "mallory", conf: "tree", born: "1855", died: "1937", fsid: "273D-6VB" },
+    { id: "marystrode", ahn: 17, name: "Mary D. Strode", line: "mallory", conf: "tree", born: "1855", died: "1937", fsid: "273D-6VB",
+      facts: ["Possible family land: John Strode, who came to Sangamon County in 1820 with his wife Mary Stringfield, took federal land in Fancy Creek Township in 1826 and 1827, and his son Joel B. Strode owned 95 acres there in 1904. Clarence and Mary lived in Fancy Creek, but no record yet ties Mary to this Strode family."],
+      sources: [{text: "Past and Present of Sangamon County (1904), Strode entry (ILGenWeb transcription)", url: "https://sangamon.illinoisgenweb.org/1904/strode.htm"}] },
     { id: "jwbrown", ahn: 18, name: "John Wesley Brown", line: "mallory", conf: "tree", born: "1843", died: "1919", fsid: "KN1X-F9G" },
     { id: "susannah", ahn: 19, name: "Susannah Marvin", line: "mallory", conf: "tree", born: "1846", died: "1913", fsid: "KH24-TJR" },
     { id: "almon", ahn: 20, name: "Almon Harvey Barton", line: "barton", conf: "tree", born: "1849", died: "1927", fsid: "LH8K-R72" },
@@ -95,7 +97,9 @@ window.FAMILY = {
     { id: "josephine", ahn: 31, name: "Josephine Nowatzke", line: "hermreck", conf: "confirmed", born: "August 1871, Iowa (1900 census)", died: "1941 (tree)", fsid: "LKYG-919",
       facts: ["1900: Josephine Kenkel, 28, Paul's wife, born Iowa; both her parents were born in Germany. Mother of 5 children, all living: Agnes, Minnie, Anna, Celia and Paul.", "So the Nowatzke immigrants were her parents, who came before 1871."] },
 
-    { id: "johnthomas", ahn: 32, name: "John Thomas Mallory", line: "mallory", conf: "tree", born: "1825", died: "1878", fsid: "L41N-75Q" },
+    { id: "johnthomas", ahn: 32, name: "John Thomas Mallory", line: "mallory", conf: "tree", born: "1825", died: "1878", fsid: "L41N-75Q",
+      facts: ["The 1876 History of Sangamon County lists a John T. Mallory, born 27 April 1825 in Bracken County, Kentucky, as a son of Valentine R. Mallory and Nancy Dawson, who settled three miles southeast of Riverton (Clear Lake Township) in October 1827. Matching him to this John Thomas is probable, not proven.", "Valentine got a federal land patent for 40 acres in that township in 1837, and the Papers of Abraham Lincoln say he owned $9,000 of real estate in 1860. See the Land records tab."],
+      sources: [{text: "History of Sangamon County, Illinois (1876), Mallory entry (ILGenWeb transcription)", url: "https://sangamon.illinoisgenweb.org/1876/mallory.htm"}, {text: "Papers of Abraham Lincoln, Valentine R. Mallory", url: "https://papersofabrahamlincoln.org/persons/MA18575"}] },
     { id: "elizmyers", ahn: 33, name: "Elizabeth Myers", line: "mallory", conf: "tree", born: "1828", died: "1851", fsid: "GX3S-TFV" },
     { id: "christopher", ahn: 56, name: "Christopher J. Hermreck", line: "hermreck", conf: "confirmed", born: "about 1842, Prussia (1880 and 1900 censuses)", died: "1909 (tree)", fsid: "KNDM-6C1",
       facts: ["1900: Christopher Hermreck, 57, farmer in Putnam Township, Anderson County, owning his farm free. His parents were born in Prussia (his own birthplace is blotted). He came to the U.S. in 1861 and was naturalized. Married 35 years.", "1880: Christopher Hermreck, 38, born Prussia, farmer in Putnam Township, Anderson County, with wife Gertrude and eight children. Frank, 11, is listed as his son, which confirms the link. The children were born in Illinois up to about 1878; the youngest, Herman, was born in Kansas in March 1880. So the family moved from Illinois to Kansas between about 1878 and 1880."],
@@ -145,6 +149,8 @@ window.FAMILY = {
     "Did Pete Hermreck and Cecilia Kenkel marry in Iowa in 1921? The Shelby County, Iowa marriage record or the Earling parish register.",
     "What are Clarence Mallory's real birth and marriage dates? The 1880 and 1900 censuses and the Sangamon County marriage index.",
     "Did Ruth ride an orphan train, and who were her birth parents? The National Orphan Train Complex rider files (Concordia, Kansas), the Children's Aid Society and New York Foundling index, and her Social Security application.",
+    "Did John T. and Clarence Mallory own land themselves? The 1850, 1860 and 1870 censuses (real estate column) and the Illinois agricultural schedules, the Sangamon County deed indexes, and the Illinois Public Domain Land Tract Sales database at the Illinois State Archives.",
+    "Who owned the Mallory, Barton and Seaton farms around Williamsburg before 1940? Franklin County deed records and the free 1878, 1903 and 1920 county atlases on Kansas Memory.",
     "Which villages did the German Catholic ancestors come from? The 1900 census gives the years (Hermrecks 1861-62 from Prussia, Paul Kenkel 1881). Naturalization papers for Christopher and Paul, and the St. Boniface (Scipio) and St. Joseph's (Earling) registers, may name the villages."
   ]
 };
