@@ -128,7 +128,7 @@ a{color:#2c5b8f}
 
 <section id="census">
   <div class="prose">
-  <p>Each household links to its page image. The 1940 and 1950 pages are free National Archives images, read line by line for this site. The 1880, 1900 and 1910 Anderson County and Iowa pages were read from the National Archives microfilm on the Internet Archive. The Gish entries for 1900, 1910 and 1915 come from transcriptions quoted on Find a Grave. Other households from 1850 to 1930 are not here yet. Children who may still be living are shown by name only.</p>
+  <p>Each household links to its page image. The 1940 and 1950 pages are free National Archives images, read line by line for this site. The 1880, 1900 and 1910 Anderson County and Iowa pages were read from the National Archives microfilm on the Internet Archive. The Gish entries for 1900, 1910 and 1915 come from transcriptions quoted on Find a Grave. The 1850 Sangamon County households come from the USGenWeb Census Project's transcription. Other households from 1860 to 1930 are not here yet. Children who may still be living are shown by name only.</p>
   <p class="note">Living family members appear by name only, without ages.</p>
   </div>
   <div id="censuslist"></div>
@@ -497,7 +497,13 @@ const CENSUS = [
    rows: [["Abraham D. Gish","Head","born Dec 1847 in Virginia; married 6 years; farmer",""],["Maggie M. Gish","Wife","born Aug 1874 in Ohio; 2 children, 1 living",""],["Lottie F. Gish","Daughter","1, born Feb 1899, Kansas",""],["Robbie M. Gish","Son","15, born Jan 1885, Kansas",""],["Ruth B. Willcocks","Homeless","6, born May 1894, Kansas; father's and mother's birthplaces written \"don't know\"","ruth"]],
    note: "Read from the census page itself. Ruth's parents were unknown to the household, which fits the orphan train story. Lottie, the baby here, is the Lottie Gish who later married Floyd Barton."},
   {title: "1910 · Gish household, Fairview Township", where: "Butler County, Kansas (transcription)", src: "https://www.findagrave.com/memorial/45843285", rows: [["Ruth B Gish","Daughter","15","ruth"]]},
-  {title: "1915 · Kansas state census, Paxton", where: "Pratt County, Kansas (transcription)", src: "https://www.findagrave.com/memorial/45843285", rows: [["Ruth B Gish","Daughter","20","ruth"]]}
+  {title: "1915 · Kansas state census, Paxton", where: "Pratt County, Kansas (transcription)", src: "https://www.findagrave.com/memorial/45843285", rows: [["Ruth B Gish","Daughter","20","ruth"]]},
+  {title: "1850 · Valentine and Nancy Malory, Sangamon County, Illinois", where: "Sangamon County, Illinois · M432 roll 127, page 281A, lines 33-41, dwelling 2152 · taken 15 Aug 1850 (transcription)", src: "https://www.us-census.org/pub/usgenweb/census/il/sangamon/1850/pg0280a.txt",
+   rows: [["Valentine Malory","(no relations in 1850)","52, farmer, real estate $5,000, born Kentucky","valentine"],["Nancy Malory","","48, born Virginia","nancydawson"],["Elizabeth Malory","","23, born Kentucky",""],["Reubin Malory","","21, farmer, born Illinois",""],["Egbert Malory","","18, farmer, born Illinois",""],["Eliza Malory","","16, born Illinois",""],["Nancy Malory","","14, born Illinois",""],["James Malory","","11, born Illinois",""],["Mark Malory","","7, born Illinois",""]],
+   note: "Every child here matches the list of Valentine and Nancy's children in the 1876 county history. Their sons John and William A. had their own households a few houses away (next card)."},
+  {title: "1850 · John and Elizabeth Malory, Sangamon County, Illinois", where: "Sangamon County, Illinois · M432 roll 127, page 280B, lines 2-4, dwelling 2140 · taken 15 Aug 1850 (transcription)", src: "https://www.us-census.org/pub/usgenweb/census/il/sangamon/1850/pg0280a.txt",
+   rows: [["John Malory","(no relations in 1850)","25, farmer, born Kentucky","johnthomas"],["Elizabeth Malory","","30, born Illinois","elizmyers"],["Clarence Malory","","1, born Illinois","clarence"]],
+   note: "Twelve houses before Valentine's, on the same day. Dwelling 2147 between them holds William A. Malory, 28, physician, born Kentucky, with Susan, 26, and a son Valentine, 1, born Iowa: John's older brother. The census spells the name Malory."}
 ];
 document.getElementById("censuslist").innerHTML = CENSUS.map(c => `<div class="census"><h3>${esc(c.title)}</h3><p>${esc(c.where)}</p>
   <table><thead><tr><th>Name</th><th>Relation</th><th>Age / notes</th></tr></thead><tbody>${c.rows.map(r => `<tr><td>${r[3] ? `<a data-id="${r[3]}" href="javascript:void 0">${esc(r[0])}</a>` : esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table>
