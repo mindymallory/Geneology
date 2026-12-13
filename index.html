@@ -28,8 +28,8 @@ section{display:none}section.on{display:block}
 .b-lead{color:#8a2b2b;border-color:#c25a5a;background:#fbe9e9}
 .b-living{color:#555;border-color:#999;background:#f1f1f1}
 #treewrap{position:relative;border:1px solid var(--line);background:#fff;border-radius:8px;height:72vh;overflow:hidden;touch-action:none}
-#tree{width:100%;height:100%;cursor:grab}
-#tree.drag{cursor:grabbing}
+#treesvg{width:100%;height:100%;cursor:grab}
+#treesvg.drag{cursor:grabbing}
 .zoombtns{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
 .zoombtns button{width:32px;height:32px;font-size:18px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
@@ -110,7 +110,7 @@ a{color:#2c5b8f}
     <span class="badge b-living">living</span>
   </div>
   <div id="treewrap">
-    <svg id="tree" xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg id="treesvg" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="zoombtns"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit" style="font-size:12px">fit</button></div>
   </div>
 </section>
@@ -127,7 +127,7 @@ a{color:#2c5b8f}
 
 <section id="census">
   <div class="prose">
-  <p>Each household links to its page image. The 1940 and 1950 pages are free National Archives images, read line by line for this site. The 1900, 1910 and 1915 entries come from transcriptions quoted on Find a Grave. Earlier censuses (1850-1930) and the Kansas state censuses are indexed on FamilySearch, which wouldn't run searches for us, so they are not here yet. Children who may still be living are shown by name only.</p>
+  <p>Each household links to its page image. The 1940 and 1950 pages are free National Archives images, read line by line for this site. The 1880, 1900 and 1910 Anderson County and Iowa pages were read from the National Archives microfilm on the Internet Archive. The Gish entries for 1900, 1910 and 1915 come from transcriptions quoted on Find a Grave. Other households from 1850 to 1930 are not here yet. Children who may still be living are shown by name only.</p>
   <p class="note">Living family members appear by name only, without ages.</p>
   </div>
   <div id="censuslist"></div>
@@ -270,7 +270,7 @@ function openCard(id){
 document.addEventListener("keydown", e => { if (e.key === "Escape") card.style.display = "none"; });
 
 // Pedigree
-const svg = document.getElementById("tree"), NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("treesvg"), NS = "http://www.w3.org/2000/svg";
 const COLW = 210, BW = 180, H = 1280;
 const pos = {};
 P.forEach(p => {
