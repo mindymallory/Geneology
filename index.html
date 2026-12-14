@@ -122,7 +122,7 @@ a{color:#2c5b8f}
 </section>
 
 <section id="map">
-  <p class="note">Where the family lived, from Illinois, Iowa, Missouri and Arkansas into Franklin and Anderson counties, Kansas. Pins marked approx. are placed at the township or county, not an exact farm.</p>
+  <p class="note">Where the family lived, from Illinois, Iowa, Missouri and Arkansas into Franklin and Anderson counties, Kansas. Pins marked approx. are placed at the township or county, not an exact farm. Blue pins are land and burial places in Sangamon County, Illinois, placed from the federal survey grid; use the Sangamon County land button to zoom in.</p>
   <div id="mapdiv" style="height:68vh;border:1px solid var(--line);border-radius:8px"></div>
 </section>
 
@@ -173,6 +173,7 @@ a{color:#2c5b8f}
   <div class="prose">
   <p>The oldest property records found so far are on the Mallory side in Sangamon County, Illinois. Labels say how sure each one is: <b>record</b> (the document itself), <b>county history</b> (a published 1800s or 1900s biography), <b>possible</b> (right name and place, link unproven) and <b>lead</b>.</p>
   <h2>Sangamon County, Illinois (Mallory and Strode)</h2>
+  <p>Each parcel below has a blue pin on the Map tab, placed at the middle of the tract from its legal description and the BLM survey-grid map.</p>
   <ul>
     <li><b>Record:</b> Valentine R. Mallory received a federal land patent on 20 March 1837 for 40 acres, the SE&frac14; of the NE&frac14; of Section 14, Township 16 North, Range 4 West of the 3rd Principal Meridian (Clear Lake Township). BLM General Land Office records, document 10462, accession IL3240__.372. It is the only Mallory patent in Sangamon County. <a href="https://glorecords.blm.gov/" target="_blank" rel="noopener">GLO Records</a></li>
     <li><b>County history:</b> Valentine (1798-1864) and Nancy (Dawson) Mallory came from Kentucky on 22 October 1827 and settled three miles southeast of Riverton. His widow still lived on that farm in 1876. Their son John T. Mallory, born 1825, is probably Clarence's father. <a href="https://sangamon.illinoisgenweb.org/1876/mallory.htm" target="_blank" rel="noopener">History of Sangamon County (1876)</a></li>
@@ -449,7 +450,8 @@ function makeMap(){
   if (mapMade || !window.L) return; mapMade = true;
   const m = L.map("mapdiv").setView([39.2, -93.5], 6);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, attribution: "&copy; OpenStreetMap contributors"}).addTo(m);
-  const pts = F.places.map(pl => { L.circleMarker([pl.lat, pl.lng], {radius: 7, color: "#2b2a27", weight: 1, fillColor: "#c07a2b", fillOpacity: .85}).addTo(m).bindPopup(`<b>${esc(pl.name)}</b><br>${esc(pl.who)}`); return [pl.lat, pl.lng]; });
+  const pts = F.places.map(pl => { L.circleMarker([pl.lat, pl.lng], {radius: pl.kind === "land" ? 6 : 7, color: "#2b2a27", weight: 1, fillColor: pl.kind === "land" ? "#3d6a9e" : "#c07a2b", fillOpacity: .85}).addTo(m).bindPopup(`<b>${esc(pl.name)}</b><br>${esc(pl.who)}`, {maxWidth: 320}); return [pl.lat, pl.lng]; });
+  const sang = L.control({position: "topright"}); sang.onAdd = () => { const d = L.DomUtil.create("div"); d.innerHTML = '<button style="padding:4px 8px;font:inherit;cursor:pointer">Sangamon County land</button>'; L.DomEvent.on(d, "click", e => { L.DomEvent.stop(e); m.setView([39.86, -89.60], 11); }); return d; }; sang.addTo(m);
   m.fitBounds(pts, {padding: [30, 30]});
   // migration arrows (approximate)
   const moves = [
