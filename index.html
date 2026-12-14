@@ -359,7 +359,7 @@ P.forEach(p => {
 function years(p){
   if (p.conf === "living") return "living";
   const y = s => (s || "").match(/\d{4}/g);
-  const b = y(p.born), d = y(p.died);
+  const b = y(p.born), d = y((p.died || "").replace(/\(.*?\)/g, ""));
   return (b ? b[0] : "?") + "–" + (d ? d[d.length - 1] : "?");
 }
 const nodes = {};
@@ -434,7 +434,7 @@ const EXTRA = [
 const evs = EXTRA.slice();
 P.forEach(p => {
   if (p.conf === "living") return;
-  const b = (p.born || "").match(/\d{4}/), d = (p.died || "").match(/\d{4}/g);
+  const b = (p.born || "").match(/\d{4}/), d = (p.died || "").replace(/\(.*?\)/g, "").match(/\d{4}/g);
   if (b) evs.push({y: +b[0], t: p.name + " born" + (p.born.includes(",") ? ", " + p.born.split(",").slice(1).join(",").replace(/\(.*?\)/g, "").trim().replace(/;.*$/, "") : ""), id: p.id});
   if (d) evs.push({y: +d[d.length - 1], t: p.name + " dies", id: p.id});
 });
