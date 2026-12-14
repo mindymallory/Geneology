@@ -257,7 +257,7 @@ a{color:#2c5b8f}
 </main>
 <div id="card" role="dialog" aria-modal="false"></div>
 
-<script src="data.js?v=20261214f"></script>
+<script src="data.js?v=20261214g"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
@@ -420,7 +420,15 @@ q.oninput = applyFilter; lf.onchange = applyFilter;
 
 // Timeline
 const EXTRA = [
-  {y: 1782, t: "Timothy Peyton's will names daughters Ann Thornton and Sitha Ann and son Valentine; possibly Valentine Mallory's grandfather (lead)", id: "valentine"},
+  {y: 1660, t: "Captain Roger Mallory patents 2,514 acres in New Kent County, Virginia; possible immigrant ancestor of the Mallorys (lead)", id: "johnmallory"},
+  {y: 1743, t: "Roger Mallory of Orange County, Virginia, dies, leaving sons Uriel and Roger (lead: Roger may be William Mallory's father)", id: "johnmallory"},
+  {y: 1782, t: "Timothy Peyton's will names his daughter Ann Thornton, later Ann Mallory, Valentine's mother", id: "timothypeyton"},
+  {y: 1787, t: "Roger Mallory, William's likely father, is taxed in Fayette County, Kentucky, after leaving Orange County, Virginia (lead)", id: "johnmallory"},
+  {y: 1792, t: "William Mallory witnesses a Bourbon County deed, his earliest record so far", id: "johnmallory"},
+  {y: 1793, t: "William Mallory marries Ann Thornton Peyton in Bourbon County, Kentucky", id: "johnmallory"},
+  {y: 1795, t: "William Mallory taxed on 250 acres on Houston Creek, Bourbon County, land surveyed for Timothy Peyton", id: "johnmallory"},
+  {y: 1816, t: "William Mallory's deed of trust for Ann and their nine children, among them Roger (Valentine)", id: "johnmallory"},
+  {y: 1824, t: "Ann Mallory's deed of release calls William the father of her children, Valentine among them", id: "annpeyton"},
   {y: 1821, t: "Valentine Mallory marries Nancy Dawson in Bracken County, Kentucky", id: "valentine"},
   {y: 1827, t: "Valentine and Nancy Mallory reach Clear Lake Township, Sangamon County, Illinois", id: "valentine"},
   {y: 1837, t: "Valentine Mallory's federal land patent, 40 acres in Clear Lake Township", id: "valentine"},
@@ -461,7 +469,8 @@ const EXTRA = [
 const evs = EXTRA.slice();
 P.forEach(p => {
   if (p.conf === "living") return;
-  const b = (p.born || "").match(/\d{4}/), d = (p.died || "").replace(/\(.*?\)/g, "").match(/\d{4}/g);
+  const bounded = x => /^(before|after)\b/i.test(x) && (x.replace(/\(.*?\)/g, "").match(/\d{4}/g) || []).length < 2;
+  const b = bounded(p.born || "") ? null : (p.born || "").match(/\d{4}/), d = bounded(p.died || "") ? null : (p.died || "").replace(/\(.*?\)/g, "").match(/\d{4}/g);
   if (b) evs.push({y: +b[0], t: p.name + " born" + (p.born.includes(",") ? ", " + p.born.split(",").slice(1).join(",").replace(/\(.*?\)/g, "").trim().replace(/;.*$/, "") : ""), id: p.id});
   if (d) evs.push({y: +d[d.length - 1], t: p.name + " dies", id: p.id});
 });
