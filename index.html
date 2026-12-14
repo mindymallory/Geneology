@@ -257,7 +257,7 @@ a{color:#2c5b8f}
 </main>
 <div id="card" role="dialog" aria-modal="false"></div>
 
-<script src="data.js?v=20261214g"></script>
+<script src="data.js?v=20261214h"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
@@ -364,7 +364,8 @@ function years(p){
   if (p.conf === "living") return "living";
   const y = s => (s || "").match(/\d{4}/g);
   const b = y(p.born), d = y((p.died || "").replace(/\(.*?\)/g, ""));
-  return (b ? b[0] : "?") + "–" + (d ? d[d.length - 1] : "?");
+  const pre = (s, n) => /^about\b/i.test(s || "") ? "c. " : (n === 1 && /^before\b/i.test(s || "")) ? "bef. " : (n === 1 && /^after\b/i.test(s || "")) ? "aft. " : "";
+  return (b ? pre(p.born, 1) + b[0] : "?") + "–" + (d ? pre(p.died, d.length) + d[d.length - 1] : "?");
 }
 const nodes = {};
 P.forEach(p => {
