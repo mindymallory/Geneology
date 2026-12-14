@@ -380,9 +380,10 @@ P.forEach(p => {
   nodes[p.id] = g;
 });
 // pan & zoom
-const W0 = (maxG + 1) * COLW, vb = {x: -20, y: -20, w: W0 + 40, h: H + 40};
+const Y0 = Math.min(-20, ...Object.values(pos).map(q => q.y - 30)), Y1 = Math.max(H + 20, ...Object.values(pos).map(q => q.y + 30));
+const W0 = (maxG + 1) * COLW, vb = {x: -20, y: Y0, w: W0 + 40, h: Y1 - Y0};
 function setVB(){ svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
-function fit(){ Object.assign(vb, {x: -20, y: -20, w: W0 + 40, h: H + 40}); setVB(); }
+function fit(){ Object.assign(vb, {x: -20, y: Y0, w: W0 + 40, h: Y1 - Y0}); setVB(); }
 function zoom(f, cx, cy){
   if (cx === undefined) { cx = vb.x + vb.w/2; cy = vb.y + vb.h/2; }
   const nw = Math.min(Math.max(vb.w * f, 200), 4000), r = nw / vb.w;
